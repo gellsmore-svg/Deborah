@@ -11,7 +11,7 @@ refused at binding. Legacy mode retains its existing default.
 
 Set PYTHONPATH to Deborah src, Keturah src and examples, Milcah src and
 the pinned Tirzah src, then run
-`python -m pytest -q tests examples/capability-scope/test_approved_supplier.py`.
+`python -m pytest -q tests examples/capability-scope/check_approved_supplier.py`.
 224 tests passed, with one existing Starlette warning.
 
 The first SCL validation on a checkout with `core.autocrlf=true` produced base
