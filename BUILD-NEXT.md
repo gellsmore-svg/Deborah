@@ -1,3 +1,10 @@
+# OWNER CLARIFICATION — harness-neutral frontier execution (8 December 2026, 21:53 UK)
+For model-dependent work use your own currently executing authorised frontier LLM: Opus in Claude, Codex in Codex, Grok in Grok, or the actual authorised frontier harness in use. Do not hardcode a particular provider or delegate to local LLaMA/Gemma/Ollama. Local models are optional future compatibility only, not default or fallback. Use structured requests in the active harness or an authorised headless invocation if genuinely required; record the actual model and route, independent evaluation and raw evidence. Do not assume transferable credentials or new separate API spend. Deterministic mechanics need no LLM. This supersedes any provider-specific wording in earlier instructions.
+
+Continue Keturah-assisted bounded local execution; examine optional bounded semantic negotiation or quiet-period work only after Abigail supplies concrete need. Host/frontier harness owns its ordinary reasoning loop; Deborah need not orchestrate every cognitive step or be the scheduler. Distinguish process specification, available capability, host authority, explicit foreground capacity and execution result. Preserve legacy default; OQ004 remains owner decision. No mandatory coupling to Abigail or worker; deterministic fixture sufficient for dispatch mechanics.
+
+---
+
 # OWNER DIRECTION — frontier-first model execution (8 December 2026)
 
 Use frontier models for any model-dependent evaluation in this development programme. In Claude/Opus 5.5 sessions, use Opus 5.5 directly for substantive reasoning, not local LLaMA/Gemma/Ollama. Local models are optional future compatibility experiments, never the default or automatic fallback. Capture actual model identity, inputs, outputs and independent evaluation; distinguish coding-agent work, deterministic tests and genuine cognitive execution. No separate paid API, credentials transfer or new mandatory provider without explicit authority. If frontier execution is unavailable, report the actual blocker; deterministic protocol, persistence, schema and boundary tests require no LLM. Preserve existing scoped development tasks.
