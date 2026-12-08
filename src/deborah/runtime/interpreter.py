@@ -174,21 +174,26 @@ def _step_tools(step: dict[str, Any]) -> list[str]:
     allowed = step.get("allowed_tools")
     if isinstance(allowed, list):
         tools.extend(str(t).strip() for t in allowed if str(t).strip())
-    # Prefer explicit allowed_tools (review M5 / F5). Only infer from action
-    # when the author did not declare tools.
-    if (step.get("construct") or "").upper() == "CALL" and not tools:
-        action = str(step.get("action") or "")
-        head = action.split("[", 1)[0].strip()
-        head = head.split("—", 1)[0].split("–", 1)[0].strip()
-        parts = head.split()
-        if parts:
-            # Prefer dotted capability names (milcah.critique) over prose.
-            candidate = parts[0]
-            if candidate.lower() == "invoke" and len(parts) > 1:
-                candidate = parts[1]
-            if "." in candidate or candidate.isidentifier():
-                tools.append(candidate)
+    # The legacy stub prefers explicit allowed_tools over the CALL target.
+    if not tools and (step.get("construct") or "").upper() == "CALL":
+        target = _call_target(step)
+        if target:
+            tools.append(target)
     return tools
+
+
+def _call_target(step: dict[str, Any]) -> str | None:
+    action = str(step.get("action") or "")
+    head = action.split("[", 1)[0].strip()
+    head = head.split("—", 1)[0].split("–", 1)[0].strip()
+    parts = head.split()
+    if parts:
+        candidate = parts[0]
+        if candidate.lower() == "invoke" and len(parts) > 1:
+            candidate = parts[1]
+        if "." in candidate or candidate.isidentifier():
+            return candidate
+    return None
 
 
 def _allow_list_from_plan(plan: dict[str, Any], explicit: set[str] | None) -> set[str] | None:
@@ -209,6 +214,25 @@ def _allow_list_from_plan(plan: dict[str, Any], explicit: set[str] | None) -> se
         if isinstance(ref, str) and ref.strip():
             stems.add(ref.strip().split("@", 1)[0].lower())
     return stems or None
+
+
+def _scope_refusal(
+    step: dict[str, Any], declared: frozenset[str], allowed: frozenset[str],
+) -> str | None:
+    tools = _step_tools(step)
+    if (step.get("construct") or "").upper() == "CALL":
+        target = _call_target(step)
+        if not target and not tools:
+            return "CALL has no identifiable capability"
+        if target and target not in tools:
+            tools.append(target)
+    for tool in tools:
+        stem = tool.split("@", 1)[0].lower()
+        if stem not in declared:
+            return f"capability {tool!r} is undeclared in plan assumes"
+        if stem not in allowed:
+            return f"capability {tool!r} is outside the effective execution scope"
+    return None
 
 
 def _ready_order(
@@ -275,6 +299,7 @@ def interpret_plan(
     reflective_pass: bool | None = None,
     decisions: dict[str, str] | None = None,
     initial_artifacts: dict[str, Any] | None = None,
+    enforce_capability_scope: bool = False,
 ) -> RunResult:
     """Walk ``plan`` under the framed control policy.
 
@@ -286,7 +311,11 @@ def interpret_plan(
         Step dispatcher; default :class:`StubHandler`.
     allow_list:
         Explicit tool stems. If omitted, derived from ``plan["assumes"]`` when
-        present; if assumes empty, tools are unrestricted.
+        present; if assumes empty, tools are unrestricted in legacy mode.
+    enforce_capability_scope:
+        Opt in to pre-dispatch checks of tool stems against both the plan's
+        assumptions and the host's explicit allow-list. An empty list permits
+        no capabilities. The handler remains trusted to honour the step.
     validate_profile:
         Run ``validate_plan`` first (``full``/``core``/``strict``); ``None`` skips.
     check_contracts:
@@ -339,7 +368,22 @@ def interpret_plan(
             errors=["plan has no steps"],
         )
 
+    if enforce_capability_scope and allow_list is None:
+        reason = "capability scope requires an explicit allow_list"
+        return RunResult(
+            plan_id=plan_id,
+            terminal="refused",
+            steps=[],
+            events=[{"type": "plan.scope.refused", "reason": reason}],
+            on_uncertainty=on_unc,
+            unresolved=[reason],
+        )
+
     allow = _allow_list_from_plan(plan, allow_list)
+    declared = effective = frozenset()
+    if enforce_capability_scope:
+        declared = frozenset(_allow_list_from_plan(plan, None) or ())
+        effective = frozenset(stem.strip().split("@", 1)[0] for stem in allow or ())
     h: Handler = handler or StubHandler()
     bound = max_steps
     if bound is None:
@@ -404,10 +448,14 @@ def interpret_plan(
         cognition = step.get("cognition")
         events.append({"type": "plan.step.started", "id": sid, "construct": construct})
 
-        try:
-            outcome = h(step, context)
-        except Exception as exc:  # noqa: BLE001 — surface handler failure as blocked step
-            outcome = {"status": "blocked", "reason": f"{type(exc).__name__}: {exc}"}
+        refusal = _scope_refusal(step, declared, effective) if enforce_capability_scope else None
+        if refusal:
+            outcome = {"status": "refused", "reason": refusal, "residual": True}
+        else:
+            try:
+                outcome = h(step, context)
+            except Exception as exc:  # noqa: BLE001 — surface handler failure as blocked step
+                outcome = {"status": "blocked", "reason": f"{type(exc).__name__}: {exc}"}
 
         status = str(outcome.get("status") or "blocked")
         reason = outcome.get("reason")
