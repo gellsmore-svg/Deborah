@@ -1,0 +1,972 @@
+{
+  "title": "Deborah bounded process realisation — initial product model",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-product-design",
+        "path": "design-work/product-iomr/design-basis.md",
+        "ref": "2026-12-07-issue-22-candidate"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-direction-2026-12-07",
+        "path": "design-work/product-iomr/owner-direction-2026-12-07.md",
+        "ref": "issuecomment-7492832783"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-bounded-process-realisation",
+        "type": "Intent",
+        "name": "Bounded process realisation",
+        "description": "Enable independent consumers to represent, inspect, validate and realise bounded human and AI process descriptions and cross-LLM work, with explicit outcomes, capabilities, constraints, stopping or deferral, and uncertainty.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Owner purpose"
+          ],
+          "inference": "The sentence completes the purpose clause in issue #22 into an intent. It is not a separate confirmation, so the root intent stays inferred."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "decision-process-frame-boundary",
+        "type": "Decision",
+        "name": "Process frame boundary",
+        "description": "Deborah represents and constrains how a process is realised. A readable narrative view and a formal view describe the same process. The frame is deterministic and checkable. Marking a step stochastic does not turn that step into a pure function. Deborah does not invent a capability and does not invent an action authority. Cognitive purpose and pertinence belong to the consumer of the process. Discovering capabilities is separate from this product. A process may frame work without prescribing every cognitive act as a workflow.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "actor-process-author",
+        "type": "Actor",
+        "name": "Process author",
+        "description": "The person who writes a process description and reads the narrative and formal views of that same process.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Two views"
+          ],
+          "inference": "The two views are written and read by a person. The actor is that role, not a named person, and is not Abigail."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-deborah",
+        "type": "System",
+        "name": "Deborah",
+        "description": "The process language that keeps one description, checks the frame, and realises only what that description declares.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Owner purpose"
+          ],
+          "inference": "The product under model is Deborah itself, kept independent of any consuming cognitive system."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-process-caller",
+        "type": "System",
+        "name": "Process caller",
+        "description": "A system that asks Deborah to realise a process the description already declares. Asking does not add a capability.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation"
+          ],
+          "inference": "Realisation has a caller distinct from the author. No particular consumer, including Abigail or Keturah, is that caller."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-two-views-one-process",
+        "type": "Intent",
+        "name": "Two views of one process",
+        "description": "Keep a narrative reading and a formal reading of one process, with the same step order, so formal tags add precision and do not create a second process.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Two views"
+          ],
+          "inference": "Refinement of the root purpose. The wording follows the two-views section of the design basis and is for review."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-two-views-one-process",
+        "to": "intent-bounded-process-realisation",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-two-views-one-process-refines-intent-bounded-process-realisation"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-checkable-frame",
+        "type": "Intent",
+        "name": "Checkable deterministic frame",
+        "description": "Make the frame deterministic and checkable, while a step marked stochastic stays stochastic and stopping, deferral and residual uncertainty stay visible.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Checkable frame"
+          ],
+          "inference": "Refinement of the root purpose. The wording follows the checkable-frame section and is for review."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-checkable-frame",
+        "to": "intent-bounded-process-realisation",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-checkable-frame-refines-intent-bounded-process-realisation"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-bounded-realisation",
+        "type": "Intent",
+        "name": "Bounded realisation",
+        "description": "Realise a process only within the capabilities and bounds the description declares, leave open uncertainty visible, and do not decide whether the work was pertinent.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation"
+          ],
+          "inference": "Refinement of the root purpose. The wording follows the bounded-realisation section and is for review."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-bounded-realisation",
+        "to": "intent-bounded-process-realisation",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-bounded-realisation-refines-intent-bounded-process-realisation"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-inspectable-process",
+        "type": "Outcome",
+        "name": "Inspectable process",
+        "description": "A reader can inspect one process in both a narrative reading and a formal reading and see the same steps in the same order.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Two views"
+          ],
+          "inference": "Observable form of the two-views refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "On the synthetic three-step fixture, both readings list the same three steps in the same order. Formal tags do not add a fourth step."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-process",
+        "to": "intent-two-views-one-process",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-inspectable-process-delivers-intent-two-views-one-process"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-repeatable-frame-check",
+        "type": "Outcome",
+        "name": "Repeatable frame check",
+        "description": "Validating an unchanged description yields the same result, and a stochastic mark, a stop, a deferral and residual uncertainty remain visible after the check.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Checkable frame"
+          ],
+          "inference": "Observable form of the checkable-frame refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "The same synthetic description validated twice yields the same result. The stochastic step is still marked stochastic. The deferral and the residual uncertainty are still present in the description."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-repeatable-frame-check",
+        "to": "intent-checkable-frame",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-repeatable-frame-check-delivers-intent-checkable-frame"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-bounded-run",
+        "type": "Outcome",
+        "name": "Bounded run",
+        "description": "A caller receives a realisation that uses only declared capabilities, refuses an undeclared capability, and still shows uncertainty the process left open.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation"
+          ],
+          "inference": "Observable form of the bounded-realisation refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "On the fixture, a capability the process does not declare is refused. The refusal is not an authority to act. Uncertainty left open is still in the result. Inventing a tool the process did not name fails the check."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-bounded-run",
+        "to": "intent-bounded-realisation",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-bounded-run-delivers-intent-bounded-realisation"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-render-and-validate",
+        "type": "Model",
+        "name": "Render and validate one process",
+        "description": "The process author asks Deborah to show the narrative and formal readings of one description and to validate that frame.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Two views"
+          ],
+          "inference": "Interaction that produces the inspectable process. The author reads. Deborah renders and checks."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-render-and-validate",
+        "to": "outcome-inspectable-process",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-render-and-validate-serves-outcome-inspectable-process"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-render-and-validate",
+        "to": "actor-process-author",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-render-and-validate-involves-actor-process-author"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-render-and-validate",
+        "to": "system-deborah",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-render-and-validate-involves-system-deborah"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-validate-frame",
+        "type": "Model",
+        "name": "Validate the frame",
+        "description": "The process author submits one description. Deborah returns the same validation result for the same description and leaves stochastic marks, stops, deferrals and uncertainty visible.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Checkable frame"
+          ],
+          "inference": "Interaction that produces the repeatable frame check. The author submits. Deborah checks."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-validate-frame",
+        "to": "outcome-repeatable-frame-check",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-validate-frame-serves-outcome-repeatable-frame-check"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-validate-frame",
+        "to": "actor-process-author",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-validate-frame-involves-actor-process-author"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-validate-frame",
+        "to": "system-deborah",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-validate-frame-involves-system-deborah"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-realise-bounded-process",
+        "type": "Model",
+        "name": "Realise a bounded process",
+        "description": "The process caller asks Deborah to realise one declared process. Deborah runs only within the declared capabilities and bounds, and returns a refusal for anything else.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation"
+          ],
+          "inference": "Interaction that produces the bounded run. The caller and Deborah are both systems. No cognitive consumer is a participant."
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-realise-bounded-process",
+        "to": "outcome-bounded-run",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-realise-bounded-process-serves-outcome-bounded-run"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-realise-bounded-process",
+        "to": "system-process-caller",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-realise-bounded-process-involves-system-process-caller"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-realise-bounded-process",
+        "to": "system-deborah",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-realise-bounded-process-involves-system-deborah"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-narrative-and-formal-one-process",
+        "type": "Requirement",
+        "name": "Narrative and formal are one process",
+        "description": "Deborah SHALL present the narrative reading and the formal reading as one process with the same step order.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Two views"
+          ],
+          "acceptance": "The synthetic description's narrative and formal readings contain the same three steps in the same order."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-narrative-and-formal-one-process",
+        "to": "model-render-and-validate",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-narrative-and-formal-one-process-specifies-model-render-and-validate"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-validation-does-not-grant-authority",
+        "type": "Requirement",
+        "name": "Validation does not grant authority",
+        "description": "Deborah SHALL treat a successful frame check as a check of the description, and SHALL NOT treat that check as permission to perform a step.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Two views",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
+          ],
+          "acceptance": "A valid frame still has no recorded permission to act. Treating validity as permission fails the check."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-validation-does-not-grant-authority",
+        "to": "model-render-and-validate",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-validation-does-not-grant-authority-specifies-model-render-and-validate"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-stochastic-stays-marked",
+        "type": "Requirement",
+        "name": "A stochastic step stays stochastic",
+        "description": "Deborah SHALL keep a step that is marked stochastic marked stochastic after validation, and SHALL NOT report that step as a pure function.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary"
+          ],
+          "acceptance": "The fixture's stochastic step is still marked stochastic after a successful check. Reporting it as deterministic fails the check."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-stochastic-stays-marked",
+        "to": "model-validate-frame",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-stochastic-stays-marked-specifies-model-validate-frame"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-stop-defer-and-uncertainty-are-explicit",
+        "type": "Requirement",
+        "name": "Stopping, deferral and uncertainty stay visible",
+        "description": "Deborah SHALL distinguish completion, deferral, refusal, exhausted bounds and unresolved outcomes after validation and during realisation.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Checkable frame",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+          ],
+          "acceptance": "The fixture distinguishes completion, an AWAIT with insufficient evidence, an execution refusal and a reached step bound."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-stop-defer-and-uncertainty-are-explicit",
+        "to": "model-validate-frame",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-stop-defer-and-uncertainty-are-explicit-specifies-model-validate-frame"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-frame-check-is-repeatable",
+        "type": "Requirement",
+        "name": "The frame check is repeatable",
+        "description": "Deborah SHALL return the same validation result for the same unchanged description.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Checkable frame"
+          ],
+          "acceptance": "Validating the fixture description twice, with no edit between them, returns the same result."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-frame-check-is-repeatable",
+        "to": "model-validate-frame",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-frame-check-is-repeatable-specifies-model-validate-frame"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-invented-capability",
+        "type": "Requirement",
+        "name": "No invented capability",
+        "description": "Deborah SHALL realise a process using only capabilities the process declares, and SHALL refuse a capability the process does not declare.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+          ],
+          "acceptance": "The fixture refuses an undeclared capability. The refusal does not record an authority to act, and it does not add the capability to the process."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-invented-capability",
+        "to": "model-realise-bounded-process",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-no-invented-capability-specifies-model-realise-bounded-process"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-uncertainty-remains-visible",
+        "type": "Requirement",
+        "name": "Open uncertainty remains visible",
+        "description": "Deborah SHALL leave uncertainty that the process leaves open visible in the realisation result.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+          ],
+          "acceptance": "The fixture result still shows the uncertainty the description left open. A successful run does not replace it with a settled answer.",
+          "inference": "The bounded-realisation section requires this visibility. It does not choose a storage shape for the uncertainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-uncertainty-remains-visible",
+        "to": "model-realise-bounded-process",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-uncertainty-remains-visible-specifies-model-realise-bounded-process"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-process-does-not-own-cognition",
+        "type": "Requirement",
+        "name": "The process does not own cognition",
+        "description": "Deborah SHALL NOT decide the cognitive purpose or pertinence of the work, and SHALL allow a process to frame work without prescribing every cognitive act as a workflow.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+          ],
+          "acceptance": "The model names no cognitive intent. The fixture does not call Abigail or Keturah, and it does not record a pertinence judgement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-process-does-not-own-cognition",
+        "to": "model-render-and-validate",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-process-does-not-own-cognition-specifies-model-render-and-validate"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-process-does-not-own-cognition",
+        "to": "model-validate-frame",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-process-does-not-own-cognition-specifies-model-validate-frame"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-process-does-not-own-cognition",
+        "to": "model-realise-bounded-process",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-process-does-not-own-cognition-specifies-model-realise-bounded-process"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-binds-are-stored-not-resolved",
+        "type": "Requirement",
+        "name": "BINDS tokens are stored and not resolved",
+        "description": "Deborah SHALL preserve symbolic BINDS references without requiring their resolution by Deborah.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Cognition stays outside",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
+          ],
+          "acceptance": "The plan preserves a symbolic reference. The consumer can choose its discovery mechanism independently."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-binds-are-stored-not-resolved",
+        "to": "model-validate-frame",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-binds-are-stored-not-resolved-specifies-model-validate-frame"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-binds-are-stored-not-resolved",
+        "to": "model-realise-bounded-process",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-binds-are-stored-not-resolved-specifies-model-realise-bounded-process"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-discovery-is-separate",
+        "type": "Requirement",
+        "name": "Capability discovery is separate",
+        "description": "Deborah SHALL keep capability discovery outside this product.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
+          ],
+          "acceptance": "The model has no capability-discovery participant and does not name Keturah as a system."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-discovery-is-separate",
+        "to": "model-realise-bounded-process",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-discovery-is-separate-specifies-model-realise-bounded-process"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-declared-bounds-before-realisation",
+        "type": "Requirement",
+        "name": "Realisation stays inside declared bounds",
+        "description": "Deborah SHALL realise a process under the bounds the process states.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+          ],
+          "acceptance": "The fixture constraint not to invent a source is still in force during realisation. This requirement does not say whether a missing allow-list may stay unrestricted.",
+          "inference": "The section requires declared bounds. The interpreter currently treats a missing allow-list as unrestricted, and whether the product requires an explicit list is open."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-declared-bounds-before-realisation",
+        "to": "model-realise-bounded-process",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-declared-bounds-before-realisation-specifies-model-realise-bounded-process"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "requirement-narrative-and-formal-one-process",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-requirement-narrative-and-formal-one-process"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "requirement-validation-does-not-grant-authority",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-requirement-validation-does-not-grant-authority"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "requirement-stochastic-stays-marked",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-requirement-stochastic-stays-marked"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "requirement-frame-check-is-repeatable",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-requirement-frame-check-is-repeatable"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "requirement-no-invented-capability",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-requirement-no-invented-capability"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "requirement-process-does-not-own-cognition",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-requirement-process-does-not-own-cognition"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "requirement-discovery-is-separate",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-requirement-discovery-is-separate"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "model-render-and-validate",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-model-render-and-validate"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "model-validate-frame",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-model-validate-frame"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-process-frame-boundary",
+        "to": "model-realise-bounded-process",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-process-frame-boundary-constrains-model-realise-bounded-process"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-001",
+        "Question": "Which of the proposed Abigail intent ids, once committed, may a Deborah process frame?",
+        "Context": "Candidate contribution to Abigail's realisation of cognitive intentions. Exact mapping awaits integration.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "collective-integration",
+        "Resolution": "Candidate contribution to Abigail's realisation of cognitive intentions. Exact mapping awaits integration.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-002",
+        "Question": "How does a declared capability relate to separate capability discovery without Deborah resolving a BINDS token?",
+        "Context": "Owner direction is recorded in BUILD-NEXT.md and issue comment 7492832783.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-binds-are-stored-not-resolved",
+        "Resolution": "The consumer chooses discovery and supplies verified effective authority. Keturah is a candidate only. BINDS preserves symbolic references without requiring Deborah to resolve them. Validity and discovery do not grant execution authority.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-003",
+        "Question": "Which stopping and deferral forms must the fixture show beyond the existing AWAIT construct?",
+        "Context": "Owner direction is recorded in BUILD-NEXT.md and issue comment 7492832783.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-stop-defer-and-uncertainty-are-explicit",
+        "Resolution": "Distinguish completion, deferral, refusal, budget or capacity exhaustion and unresolved outcomes. Use existing AWAIT and stop mechanisms where they express the outcome.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-004",
+        "Question": "Does the product require an explicit allow-list before a realisation, given that the interpreter treats a missing allow-list as unrestricted?",
+        "Context": "In src/deborah/runtime/interpreter.py, _allow_list_from_plan uses an explicit set when supplied. Otherwise it derives stems from plan.assumes, with absent or empty assumptions yielding None. None leaves the run unrestricted by that list. StubHandler checks a non-None list, while a custom handler in legacy mode receives the list in context and must enforce its own restrictions. Declarations and discovery confer no execution authority. M1 evidence (9 Dec): with enforcement opted in, missing, empty and wildcard scopes were refused before dispatch and a partial scope ran only what it allowed; legacy defaults are unchanged. The requirement decision remains open.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "product owner",
+        "Blocks": "requirement-declared-bounds-before-realisation",
+        "Resolution": "The wider missing-policy default remains unresolved. The scoped fixture supplies explicit effective authority, including an explicit empty set.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#Interpreter observation; deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-m1-tranche",
+        "path": "BUILD-NEXT.md",
+        "ref": "8be61c92e58086db9305d881bd37b321e17fbff4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-m1-evidence",
+        "path": "examples/reconsideration/RESULTS.md",
+        "ref": "944c4f32fbf65d470fe7d8c91bc3788b01006dbc"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-publication-from-recorded-verdict-only",
+        "type": "Requirement",
+        "name": "Publication only from a recorded verdict",
+        "description": "A bounded process SHALL publish an outcome only from a recorded gated verdict, at most once, through the host's or supplier's revision-checked publication. It SHALL NOT adopt a semantic change automatically.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "Without an injected verdict nothing is published; with one, a single no-change or review-requested outcome is published against the exact trigger revision; a duplicate publication is refused without writing; the meanings involved are unchanged.",
+          "inference": "Stated by the M1 tranche (no automatic adoption; duplicate publication control). Using Tirzah work records as the publication point is the verified integration, not a mandatory supplier.",
+          "evidence": [
+            "deborah-m1-tranche:BUILD-NEXT.md#P1 — bounded optional semantic negotiation",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-publication-from-recorded-verdict-only",
+        "to": "model-realise-bounded-process",
+        "rationale": "Publication is the last act of realising a bounded process.",
+        "id": "requirement-publication-from-recorded-verdict-only-specifies-model-realise-bounded-process"
+      }
+    }
+  ],
+  "base_revision": "b397f135c232799781797ce206e8c04ad5774a1b5fd9b1876a962515f95223e6",
+  "origin": "ai-inferred",
+  "author": "Grok",
+  "state": "proposed",
+  "id": "proposal-08a5bd5df371f920b8b9f34a"
+}

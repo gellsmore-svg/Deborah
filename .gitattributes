@@ -1,0 +1,5 @@
+# SCL revisions depend on the exact bytes of managed files.
+/imk.json -text
+/knowledge/** -text
+/meta/open-questions.md -text
+/.scl/** -text
