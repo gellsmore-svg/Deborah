@@ -300,6 +300,7 @@ def interpret_plan(
     decisions: dict[str, str] | None = None,
     initial_artifacts: dict[str, Any] | None = None,
     enforce_capability_scope: bool = False,
+    preflight_capability_scope: bool = False,
 ) -> RunResult:
     """Walk ``plan`` under the framed control policy.
 
@@ -316,6 +317,10 @@ def interpret_plan(
         Opt in to pre-dispatch checks of tool stems against both the plan's
         assumptions and the host's explicit allow-list. An empty list permits
         no capabilities. The handler remains trusted to honour the step.
+    preflight_capability_scope:
+        For a static plan, require every declared step capability to be in
+        scope before the first handler runs. The normal per-step checks still
+        apply. Defaults to off for plans with individually authorised steps.
     validate_profile:
         Run ``validate_plan`` first (``full``/``core``/``strict``); ``None`` skips.
     check_contracts:
@@ -368,6 +373,7 @@ def interpret_plan(
             errors=["plan has no steps"],
         )
 
+    enforce_capability_scope = enforce_capability_scope or preflight_capability_scope
     if enforce_capability_scope and allow_list is None:
         reason = "capability scope requires an explicit allow_list"
         return RunResult(
@@ -384,6 +390,20 @@ def interpret_plan(
     if enforce_capability_scope:
         declared = frozenset(_allow_list_from_plan(plan, None) or ())
         effective = frozenset(stem.strip().split("@", 1)[0] for stem in allow or ())
+    if preflight_capability_scope:
+        for step in steps_in:
+            if not isinstance(step, dict):
+                continue
+            reason = _scope_refusal(step, declared, effective)
+            if reason:
+                return RunResult(
+                    plan_id=plan_id,
+                    terminal="refused",
+                    steps=[],
+                    events=[{"type": "plan.scope.preflight.refused", "id": step.get("id"), "reason": reason}],
+                    on_uncertainty=on_unc,
+                    unresolved=[reason],
+                )
     h: Handler = handler or StubHandler()
     bound = max_steps
     if bound is None:

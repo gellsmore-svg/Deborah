@@ -112,12 +112,13 @@ def bind(declarations: dict, approved: dict, inputs: dict, handlers: dict, calls
     return handle
 
 
-def run_plan(handler, *, allow_list, max_steps=None, artifacts=None, decisions=None):
+def run_plan(handler, *, allow_list, max_steps=None, artifacts=None, decisions=None, preflight=False):
     from deborah import document_to_plan, interpret_plan, parse_document
 
     plan = document_to_plan(parse_document(PLAN))
     return interpret_plan(plan, handler=handler, allow_list=allow_list, enforce_capability_scope=True,
-                          max_steps=max_steps, initial_artifacts=artifacts, decisions=decisions)
+                          max_steps=max_steps, initial_artifacts=artifacts, decisions=decisions,
+                          preflight_capability_scope=preflight)
 
 
 def checkpoint(result) -> dict:
@@ -143,6 +144,11 @@ def exercise(directory: Path) -> dict:
         calls: list = []
         outcome = run_plan(bind(declarations, approved, INPUTS, handlers, calls), allow_list=scope)
         report["scope_controls"][label] = {"terminal": outcome.terminal, "calls": calls}
+    calls = []
+    static = run_plan(bind(declarations, approved, INPUTS, handlers, calls),
+                      allow_list={"tirzah.page_latest"}, preflight=True)
+    report["scope_controls"]["static-partial"] = {"terminal": static.terminal, "calls": calls}
+
     drifted = dict(declarations, **{"tirzah.page_latest": dict(declarations["tirzah.page_latest"], description="changed")})
     try:
         bind(drifted, approved, INPUTS, handlers, [])

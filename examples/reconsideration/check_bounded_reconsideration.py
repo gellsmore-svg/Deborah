@@ -26,6 +26,7 @@ def test_scope_and_drift_controls_refuse_before_dispatch(report):
         assert scopes[label] == {"terminal": "refused", "calls": []}
     # A partial scope runs only what it allows, then refuses the rest.
     assert scopes["partial"] == {"terminal": "refused", "calls": ["tirzah.page_latest"]}
+    assert scopes["static-partial"] == {"terminal": "refused", "calls": []}
     assert report["drift"] == "refused at binding"
 
 
