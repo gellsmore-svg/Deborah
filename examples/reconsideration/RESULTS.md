@@ -65,3 +65,32 @@ never invents a verdict.
   a handler does this.
 - The partial-scope case shows that a plan can run part-way before being
   refused. Scope is checked step by step, not for the whole plan up front.
+
+## IOMR amendment through SCL
+
+`update_proposal` through SCL main `a84347d`, which contains the reviewed
+`13f11014`. Only the proposal file changed, so the managed paths are still
+byte-exact.
+
+| Item | Value |
+| --- | --- |
+| Base model revision | `b397f135c232799781797ce206e8c04ad5774a1b5fd9b1876a962515f95223e6` (unchanged) |
+| Proposal | `proposal-08a5bd5df371f920b8b9f34a` |
+| Revision | `46556929b508…` → `dbbca84003a60572d3366e5c282d3c559645004991a0390c116a8fe02ee9742f` |
+| Preview | Valid with 0 findings, nothing destructive, 74 changes. Candidate `1467eb8d5e719b8681eff27e59eff37bf8ddf3b5b195e3c119d656faf0cbe6c4`; digest `2b3938e27979992f2653be23be9f5bc2eb78808a6eebaf046efdcd9f02def2a5` |
+| State | `proposed`, `approval_verified: false`. Nothing was approved. |
+
+The amendment made three kinds of change:
+
+- **Two sources:** the M1 tranche at `8be61c9`, and this file at `944c4f3`.
+- **Evidence on five existing requirements**, recorded as observed
+  evidence, not as fulfilment:
+  - stopping, deferral and uncertainty are explicit;
+  - uncertainty remains visible;
+  - no invented capability;
+  - the process does not own cognition;
+  - declared bounds come before realisation.
+- **One new stated requirement:** publication only from a recorded
+  verdict.
+
+OQ-004 gains the evidence about scope enforcement and stays open.

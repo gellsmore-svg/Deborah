@@ -510,7 +510,8 @@
           "basis": "stated",
           "evidence": [
             "deborah-product-design:design-work/product-iomr/design-basis.md#Checkable frame",
-            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003"
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
           ],
           "acceptance": "The fixture distinguishes completion, an AWAIT with insufficient evidence, an execution refusal and a reached step bound."
         }
@@ -564,7 +565,8 @@
         "metadata": {
           "basis": "derived",
           "evidence": [
-            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary"
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
           ],
           "acceptance": "The fixture refuses an undeclared capability. The refusal does not record an authority to act, and it does not add the capability to the process."
         }
@@ -591,7 +593,8 @@
         "metadata": {
           "basis": "inferred",
           "evidence": [
-            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation"
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
           ],
           "acceptance": "The fixture result still shows the uncertainty the description left open. A successful run does not replace it with a settled answer.",
           "inference": "The bounded-realisation section requires this visibility. It does not choose a storage shape for the uncertainty."
@@ -619,7 +622,8 @@
         "metadata": {
           "basis": "derived",
           "evidence": [
-            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary"
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Process boundary",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
           ],
           "acceptance": "The model names no cognitive intent. The fixture does not call Abigail or Keturah, and it does not record a pertinence judgement."
         }
@@ -732,7 +736,8 @@
         "metadata": {
           "basis": "inferred",
           "evidence": [
-            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation"
+            "deborah-product-design:design-work/product-iomr/design-basis.md#Bounded realisation",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
           ],
           "acceptance": "The fixture constraint not to invent a source is still in force during realisation. This requirement does not say whether a missing allow-list may stay unrestricted.",
           "inference": "The section requires declared bounds. The interpreter currently treats a missing allow-list as unrestricted, and whether the product requires an explicit list is open."
@@ -902,7 +907,7 @@
       "question": {
         "ID": "OQ-004",
         "Question": "Does the product require an explicit allow-list before a realisation, given that the interpreter treats a missing allow-list as unrestricted?",
-        "Context": "In src/deborah/runtime/interpreter.py, _allow_list_from_plan uses an explicit set when supplied. Otherwise it derives stems from plan.assumes, with absent or empty assumptions yielding None. None leaves the run unrestricted by that list. StubHandler checks a non-None list, while a custom handler in legacy mode receives the list in context and must enforce its own restrictions. Declarations and discovery confer no execution authority.",
+        "Context": "In src/deborah/runtime/interpreter.py, _allow_list_from_plan uses an explicit set when supplied. Otherwise it derives stems from plan.assumes, with absent or empty assumptions yielding None. None leaves the run unrestricted by that list. StubHandler checks a non-None list, while a custom handler in legacy mode receives the list in context and must enforce its own restrictions. Declarations and discovery confer no execution authority. M1 evidence (9 Dec): with enforcement opted in, missing, empty and wildcard scopes were refused before dispatch and a partial scope ran only what it allowed; legacy defaults are unchanged. The requirement decision remains open.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -910,7 +915,52 @@
         "Owner": "product owner",
         "Blocks": "requirement-declared-bounds-before-realisation",
         "Resolution": "The wider missing-policy default remains unresolved. The scoped fixture supplies explicit effective authority, including an explicit empty set.",
-        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#Interpreter observation"
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#Interpreter observation; deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-m1-tranche",
+        "path": "BUILD-NEXT.md",
+        "ref": "8be61c92e58086db9305d881bd37b321e17fbff4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-m1-evidence",
+        "path": "examples/reconsideration/RESULTS.md",
+        "ref": "944c4f32fbf65d470fe7d8c91bc3788b01006dbc"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-publication-from-recorded-verdict-only",
+        "type": "Requirement",
+        "name": "Publication only from a recorded verdict",
+        "description": "A bounded process SHALL publish an outcome only from a recorded gated verdict, at most once, through the host's or supplier's revision-checked publication. It SHALL NOT adopt a semantic change automatically.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "Without an injected verdict nothing is published; with one, a single no-change or review-requested outcome is published against the exact trigger revision; a duplicate publication is refused without writing; the meanings involved are unchanged.",
+          "inference": "Stated by the M1 tranche (no automatic adoption; duplicate publication control). Using Tirzah work records as the publication point is the verified integration, not a mandatory supplier.",
+          "evidence": [
+            "deborah-m1-tranche:BUILD-NEXT.md#P1 — bounded optional semantic negotiation",
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-publication-from-recorded-verdict-only",
+        "to": "model-realise-bounded-process",
+        "rationale": "Publication is the last act of realising a bounded process.",
+        "id": "requirement-publication-from-recorded-verdict-only-specifies-model-realise-bounded-process"
       }
     }
   ],
