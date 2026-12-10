@@ -23,3 +23,13 @@ def test_scores_missing_conditions_and_actions_are_rejected():
     for expected in ("not scores", "reopening condition", "triggered", "dimensions must be among",
                      "never authorises external action", "no judgement for: e"):
         assert expected in errors
+
+
+def test_planner_cannot_dispatch_unchecked_external_action_or_malformed_ids():
+    import pytest
+
+    bad = {"inquiries": [{"id": "a", "decision": "attend", "dimensions": [], "action": False},
+                         {"id": ["malformed"], "decision": "reopen"}]}
+    assert check(bad, iter(["a"]))
+    with pytest.raises(ValueError, match="validated inquiry judgement"):
+        plan(bad, 1)

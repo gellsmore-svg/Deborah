@@ -19,14 +19,15 @@ def check(judgement: dict, candidate_ids) -> list[str]:
     items = judgement.get("inquiries") if isinstance(judgement, dict) else None
     if not isinstance(items, list):
         return ["judgement must contain an inquiries list"]
+    candidates = set(candidate_ids)
     seen = set()
     for item in items:
         name = item.get("id") if isinstance(item, dict) else None
-        if name not in candidate_ids or name in seen:
+        if not isinstance(name, str) or name not in candidates or name in seen:
             errors.append(f"unknown or repeated inquiry id {name!r}")
             continue
         seen.add(name)
-        decision, dims = item.get("decision"), item.get("dimensions") or {}
+        decision, dims = item.get("decision"), item.get("dimensions", {})
         if decision not in DECISIONS:
             errors.append(f"{name}: decision must be one of {', '.join(DECISIONS)}")
         if not isinstance(dims, dict) or set(dims) - set(DIMENSIONS):
@@ -39,9 +40,11 @@ def check(judgement: dict, candidate_ids) -> list[str]:
             errors.append(f"{name}: a deferral needs a reopening condition")
         if decision == "reopen" and not (isinstance(item.get("trigger"), str) and item["trigger"].strip()):
             errors.append(f"{name}: a reopening must name the new evidence or changed intent that triggered it")
-        if item.get("action"):
+        if set(item) - {"id", "decision", "dimensions", "reopen_when", "trigger", "action"}:
+            errors.append(f"{name}: unexpected judgement fields")
+        if item.get("action") is not None:
             errors.append(f"{name}: selection never authorises external action")
-    missing = set(candidate_ids) - seen
+    missing = candidates - seen
     if missing:
         errors.append("no judgement for: " + ", ".join(sorted(missing)))
     return errors
@@ -51,8 +54,14 @@ def plan(judgement: dict, capacity: int) -> list[dict]:
     """Apply capacity after pertinence: pertinent work beyond capacity is deferred for capacity, not dismissed."""
     if type(capacity) is not int or capacity < 0:
         raise ValueError("capacity must be an explicit non-negative integer")
+    if not isinstance(judgement, dict) or not isinstance(items := judgement.get("inquiries"), list):
+        raise ValueError("Supply a validated inquiry judgement.")
+    ids = [item.get("id") for item in items if isinstance(item, dict) and isinstance(item.get("id"), str)]
+    errors = check(judgement, ids)
+    if errors:
+        raise ValueError("Supply a validated inquiry judgement. " + " ".join(errors))
     out, used = [], 0
-    for item in judgement["inquiries"]:
+    for item in items:
         decision = item["decision"]
         if decision in ("attend", "reopen"):
             if used < capacity:
