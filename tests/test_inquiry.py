@@ -77,9 +77,13 @@ def test_interruption_requires_explicit_release_and_consumes_capacity(pending):
     with pytest.raises(KeyboardInterrupt):
         run(fresh, released, interrupt)
     final_claim = fresh.latest(WORKER, SCOPE, "work", work.key)
-    with fresh.edit(WORKER, fresh.revision(WORKER, SCOPE)) as change:
-        exhausted = change.release(final_claim, "End exhausted inquiry")
-    assert run(fresh, exhausted, interrupt) == {"status": "budget-exhausted"}
+    trigger = tirzah.Ref(*fresh.read(WORKER, final_claim)["trigger"])
+    with fresh.edit(ADMIN, fresh.revision(ADMIN, SCOPE)) as change:
+        source = fresh.read(ADMIN, trigger)
+        change.source(trigger.key, source["scope"], "Corrected after interruption.", prior=trigger)
+    recovered = release_interrupted(fresh, WORKER, SCOPE, final_claim, reason="End exhausted inquiry")
+    assert recovered["attempts_consumed"] == 2
+    assert run(fresh, recovered["work"], interrupt) == {"status": "budget-exhausted"}
 
 
 def test_mid_attempt_revocation_prevents_publication(pending):

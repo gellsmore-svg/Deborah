@@ -114,10 +114,10 @@ def release_interrupted(engine, principal, scope, work, *, reason: str):
     try:
         expected = engine.revision(principal, scope)
         record = engine.read(principal, work)
-        if record["scope"] != scope or record["status"] != "claimed":
+        if (record["scope"] != scope or record["status"] != "claimed"
+                or engine.latest(principal, scope, "work", work.key) != work):
             return {"status": "conflict"}
         with engine.edit(principal, expected) as change:
-            change.require_current(work)
             released = change.release(work, reason)
         return {"status": "released", "work": released, "attempts_consumed": record["attempt"]}
     except (Denied, Unavailable):
