@@ -1000,6 +1000,42 @@
         "to": "model-realise-bounded-process",
         "rationale": "An optional bounded realisation can preserve advisory learning and an inspectable reason to revisit an inquiry."
       }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-m27-pertinent-inquiry",
+        "path": "evidence/m27-pertinent-inquiry/RESULTS.md",
+        "ref": "047fbbae4199f908183029590bf7c34b531246af"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-qualitative-pertinent-selection",
+        "type": "Requirement",
+        "name": "Qualitative pertinent inquiry selection",
+        "description": "When an explicit bounded process selects the next inquiry, Deborah SHALL accept only qualitative reasons under intentionality, consequentiality, dissonance, substantiation and discriminating potential, with no scores or thresholds; SHALL require a reopening condition for a deferral and a named trigger for a reopening; SHALL apply capacity after pertinence so that pertinent work beyond capacity is deferred rather than dismissed; and SHALL NOT authorise external action.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "New discriminating evidence reopens a deferred inquiry, a mere repost does not, a focused discriminating inquiry is attended before an important but unfocused one which is deferred with a reopening condition, and a changed intent reopens a previously non-pertinent inquiry; judgements with scores, missing conditions or actions are rejected.",
+          "inference": "Stated by the M2.7 tranche (owner direction 10 Dec 2026); the contract shape is an implementation choice.",
+          "evidence": [
+            "deborah-m27-pertinent-inquiry:evidence/m27-pertinent-inquiry/RESULTS.md#M2.7 pertinent inquiry selection: results"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-qualitative-pertinent-selection",
+        "to": "model-realise-bounded-process",
+        "rationale": "Selection of the next inquiry is part of realising a bounded process.",
+        "id": "requirement-qualitative-pertinent-selection-specifies-model-realise-bounded-process"
+      }
     }
   ],
   "base_revision": "b397f135c232799781797ce206e8c04ad5774a1b5fd9b1876a962515f95223e6",
