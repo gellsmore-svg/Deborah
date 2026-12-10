@@ -19,7 +19,7 @@ def pending(tmp_path):
         source = change.source("result", SCOPE, "The coupled model has an invariant image.")
         request = Inquiry("Assess an exploratory claim", "Which alternative survives the new test?",
                           "Model-scoped observation", ("coupled", "independent"), (source,), 2)
-        work = change.work("probe", SCOPE, request.payload())
+        work = change.work("probe", SCOPE, request.payload(), trigger=source)
     return engine, path, work, source
 
 
