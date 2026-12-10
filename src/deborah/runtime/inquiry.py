@@ -105,3 +105,22 @@ def _valid_result(result) -> bool:
         if not isinstance(result[field], list) or not all(isinstance(item, str) and item.strip() for item in result[field]):
             return False
     return result["disposition"] != "deferred" or bool(result["reopening"])
+
+
+def release_interrupted(engine, principal, scope, work, *, reason: str):
+    """Release one exact interrupted claim without restoring its investigation budget."""
+    from tirzah.experimental.consumer import Conflict, Denied, Unavailable
+
+    try:
+        expected = engine.revision(principal, scope)
+        record = engine.read(principal, work)
+        if record["scope"] != scope or record["status"] != "claimed":
+            return {"status": "conflict"}
+        with engine.edit(principal, expected) as change:
+            change.require_current(work)
+            released = change.release(work, reason)
+        return {"status": "released", "work": released, "attempts_consumed": record["attempt"]}
+    except (Denied, Unavailable):
+        return {"status": "unavailable"}
+    except Conflict:
+        return {"status": "conflict"}

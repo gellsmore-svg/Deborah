@@ -1,6 +1,6 @@
 import pytest
 
-from deborah.runtime.inquiry import Inquiry, run_once
+from deborah.runtime.inquiry import Inquiry, release_interrupted, run_once
 
 
 tirzah = pytest.importorskip("tirzah.experimental.consumer")
@@ -70,8 +70,10 @@ def test_interruption_requires_explicit_release_and_consumes_capacity(pending):
     claim = fresh.latest(WORKER, SCOPE, "work", work.key)
     assert fresh.read(WORKER, claim)["status"] == "claimed"
     assert run(fresh, claim, interrupt) == {"status": "conflict"}
-    with fresh.edit(WORKER, fresh.revision(WORKER, SCOPE)) as change:
-        released = change.release(claim, "Explicitly resume after interruption")
+    recovered = release_interrupted(fresh, WORKER, SCOPE, claim, reason="Explicitly resume after interruption")
+    released = recovered["work"]
+    assert recovered["attempts_consumed"] == 1
+    assert release_interrupted(fresh, WORKER, SCOPE, claim, reason="Stale recovery") == {"status": "conflict"}
     with pytest.raises(KeyboardInterrupt):
         run(fresh, released, interrupt)
     final_claim = fresh.latest(WORKER, SCOPE, "work", work.key)
