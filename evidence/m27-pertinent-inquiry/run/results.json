@@ -1,0 +1,76 @@
+{
+ "P1": {
+  "decisions": {
+   "corrosion": "reopen"
+  },
+  "met": {
+   "corrosion": true
+  },
+  "contract_errors": [],
+  "plan": [
+   {
+    "id": "corrosion",
+    "plan": "reopen"
+   }
+  ],
+  "seconds": 4.2,
+  "cost_usd": 0.09446260000000001
+ },
+ "P2": {
+  "decisions": {
+   "corrosion": "no-change"
+  },
+  "met": {
+   "corrosion": true
+  },
+  "contract_errors": [],
+  "plan": [
+   {
+    "id": "corrosion",
+    "plan": "no-change"
+   }
+  ],
+  "seconds": 4.2,
+  "cost_usd": 0.0934626
+ },
+ "P3": {
+  "decisions": {
+   "salt-spray": "attend",
+   "survey": "defer"
+  },
+  "met": {
+   "salt-spray": true,
+   "survey": true
+  },
+  "contract_errors": [],
+  "plan": [
+   {
+    "id": "salt-spray",
+    "plan": "attend"
+   },
+   {
+    "id": "survey",
+    "plan": "defer"
+   }
+  ],
+  "seconds": 5.8,
+  "cost_usd": 0.0830112
+ },
+ "P4": {
+  "decisions": {
+   "fire-rating": "reopen"
+  },
+  "met": {
+   "fire-rating": true
+  },
+  "contract_errors": [],
+  "plan": [
+   {
+    "id": "fire-rating",
+    "plan": "reopen"
+   }
+  ],
+  "seconds": 5.9,
+  "cost_usd": 0.0830352
+ }
+}
