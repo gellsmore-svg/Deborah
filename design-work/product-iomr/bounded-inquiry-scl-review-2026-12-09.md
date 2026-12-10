@@ -1,0 +1,5 @@
+# Bounded inquiry SCL review
+
+Reviewed SCL `596e51fce87e6326f17c8e33e3dc2a5fa569e08c` evaluated `proposal-08a5bd5df371f920b8b9f34a` against the current base `b397f135c232799781797ce206e8c04ad5774a1b5fd9b1876a962515f95223e6`. The service updated the existing valid proposal, keeping prior evidence and narrowing the gated semantic reconsideration requirement to its intended scope. The added advisory inquiry requirement traces through bounded process realisation to the bounded run outcome and its intent. Its source is the implementation and verification note at `f35502942ae126274729f88a916b865190d251dc`.
+
+The previous proposal revision was `dbbca84003a60572d3366e5c282d3c559645004991a0390c116a8fe02ee9742f`. The resulting revision is `296dbb9a774ddb85fc3a7d2324ebb0267c335e8cdd19839da5b4eed83b96c657` and the preview candidate is `ea8bf446f69aabaa9fe2e97198c9e97b21bbb9bb2d43012d47b63177228c74da`. Validation and preview both report valid with zero findings. The proposal remains pending reviewer approval. The canonical revision is the base above. OQ-004 and the frontier investigator integration remain open.
