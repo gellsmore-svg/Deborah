@@ -4,6 +4,14 @@
     {
       "op": "declare_source",
       "source": {
+        "alias": "m28-deborah-verified",
+        "path": "tests/test_pertinence.py",
+        "ref": "6a97049cdd7918a64d185d0aa1bd0d2a977366d2"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
         "alias": "deborah-product-design",
         "path": "design-work/product-iomr/design-basis.md",
         "ref": "2026-12-07-issue-22-candidate"
@@ -1019,10 +1027,11 @@
         "status": "proposed",
         "metadata": {
           "basis": "stated",
-          "acceptance": "New discriminating evidence reopens a deferred inquiry, a mere repost does not, a focused discriminating inquiry is attended before an important but unfocused one which is deferred with a reopening condition, and a changed intent reopens a previously non-pertinent inquiry; judgements with scores, missing conditions or actions are rejected.",
+          "acceptance": "New discriminating evidence reopens a deferred inquiry, a mere repost does not, a focused discriminating inquiry is attended before an important but unfocused one which is deferred with a reopening condition, and a changed intent reopens a previously non-pertinent inquiry; judgements with scores, missing conditions or actions are rejected. A consumer can retain the checked qualitative decision, applicable plan, and reopening condition. Capacity restraint preserves the original pertinence judgement.",
           "inference": "Stated by the M2.7 tranche (owner direction 10 Dec 2026); the contract shape is an implementation choice.",
           "evidence": [
-            "deborah-m27-pertinent-inquiry:evidence/m27-pertinent-inquiry/RESULTS.md#M2.7 pertinent inquiry selection: results"
+            "deborah-m27-pertinent-inquiry:evidence/m27-pertinent-inquiry/RESULTS.md#M2.7 pertinent inquiry selection: results",
+            "m28-deborah-verified:tests/test_pertinence.py#L42"
           ]
         }
       }
