@@ -33,3 +33,12 @@ def test_planner_cannot_dispatch_unchecked_external_action_or_malformed_ids():
     assert check(bad, iter(["a"]))
     with pytest.raises(ValueError, match="validated inquiry judgement"):
         plan(bad, 1)
+
+
+def test_consumer_selection_preserves_reason_and_condition():
+    from deborah.runtime.pertinence import assess
+
+    parked, deferred = assess(OK, ["a", "b"], 0)
+    assert parked["decision"] == "attend" and parked["plan"] == "deferred-capacity"
+    assert parked["dimensions"] == {"discrimination": "separates coating from batch causes"}
+    assert deferred["reopen_when"] == "B implicates the coating type"

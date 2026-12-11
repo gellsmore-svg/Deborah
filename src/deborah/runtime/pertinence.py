@@ -72,3 +72,21 @@ def plan(judgement: dict, capacity: int) -> list[dict]:
         else:
             out.append({"id": item["id"], "plan": decision})
     return out
+
+
+def assess(judgement: dict, candidate_ids, capacity: int) -> list[dict]:
+    """Return a checked, inspectable selection for a consumer to retain.
+
+    Capacity determines the plan. The original decision, grounds expressed
+    as qualitative reasons, and reopening text remain available even if
+    the plan defers an otherwise pertinent inquiry.
+    """
+    errors = check(judgement, candidate_ids)
+    if errors:
+        raise ValueError("Invalid inquiry judgement. " + " ".join(errors))
+    plans = plan(judgement, capacity)
+    return [
+        {**planned, "decision": item["decision"], "dimensions": dict(item.get("dimensions", {})),
+         "reopen_when": item.get("reopen_when"), "trigger": item.get("trigger")}
+        for item, planned in zip(judgement["inquiries"], plans, strict=True)
+    ]
