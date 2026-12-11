@@ -940,7 +940,7 @@
         "id": "requirement-publication-from-recorded-verdict-only",
         "type": "Requirement",
         "name": "Publication only from a recorded verdict",
-        "description": "A bounded process SHALL publish an outcome only from a recorded gated verdict, at most once, through the host's or supplier's revision-checked publication. It SHALL NOT adopt a semantic change automatically.",
+        "description": "A bounded semantic reconsideration SHALL publish an outcome only from a recorded gated verdict, at most once, through the host's or supplier's revision-checked publication. It SHALL NOT adopt a semantic change automatically.",
         "status": "proposed",
         "metadata": {
           "basis": "stated",
@@ -948,8 +948,10 @@
           "inference": "Stated by the M1 tranche (no automatic adoption; duplicate publication control). Using Tirzah work records as the publication point is the verified integration, not a mandatory supplier.",
           "evidence": [
             "deborah-m1-tranche:BUILD-NEXT.md#P1 — bounded optional semantic negotiation",
-            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened"
-          ]
+            "deborah-m1-evidence:examples/reconsideration/RESULTS.md#What happened",
+            "deborah-bounded-inquiry-2026-12-09:design-work/product-iomr/bounded-inquiry-2026-12-09.md#Optional bounded inquiry"
+          ],
+          "gaps": "An advisory inquiry history record is a distinct outcome from publishing a gated semantic reconsideration verdict."
         }
       }
     },
@@ -961,6 +963,78 @@
         "to": "model-realise-bounded-process",
         "rationale": "Publication is the last act of realising a bounded process.",
         "id": "requirement-publication-from-recorded-verdict-only-specifies-model-realise-bounded-process"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-bounded-inquiry-2026-12-09",
+        "path": "design-work/product-iomr/bounded-inquiry-2026-12-09.md",
+        "ref": "f35502942ae126274729f88a916b865190d251dc"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-bounded-inquiry-retains-learning",
+        "type": "Requirement",
+        "status": "proposed",
+        "name": "Bounded inquiry retains learning and reopening dependencies",
+        "description": "An explicitly invoked bounded inquiry SHALL retain the purpose, discriminating question, alternatives, grounded observations and a reason for its outcome. A deferred inquiry SHALL retain potentially material reopening conditions for separately authorised review. The outcome is advisory history and cannot adopt a governing position.",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "deborah-bounded-inquiry-2026-12-09:design-work/product-iomr/bounded-inquiry-2026-12-09.md#Optional bounded inquiry"
+          ],
+          "acceptance": "Preserve the recorded learning and reopening condition after reconnecting to the store. Distinguish no-change and non-progress. Check current authority and exact evidence at dispatch and publication. Refuse a duplicate publication and retain the previous work revision.",
+          "gaps": "The process structure and persistence controls are tested with a supplied result. Interactive frontier investigation, qualitative selection, and OQ-004 on legacy allow-list defaults remain open."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-bounded-inquiry-retains-learning-specifies-model-realise-bounded-process",
+        "type": "specifies",
+        "from": "requirement-bounded-inquiry-retains-learning",
+        "to": "model-realise-bounded-process",
+        "rationale": "An optional bounded realisation can preserve advisory learning and an inspectable reason to revisit an inquiry."
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-m27-pertinent-inquiry",
+        "path": "evidence/m27-pertinent-inquiry/RESULTS.md",
+        "ref": "047fbbae4199f908183029590bf7c34b531246af"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-qualitative-pertinent-selection",
+        "type": "Requirement",
+        "name": "Qualitative pertinent inquiry selection",
+        "description": "When an explicit bounded process selects the next inquiry, Deborah SHALL accept only qualitative reasons under intentionality, consequentiality, dissonance, substantiation and discriminating potential, with no scores or thresholds; SHALL require a reopening condition for a deferral and a named trigger for a reopening; SHALL apply capacity after pertinence so that pertinent work beyond capacity is deferred rather than dismissed; and SHALL NOT authorise external action.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "New discriminating evidence reopens a deferred inquiry, a mere repost does not, a focused discriminating inquiry is attended before an important but unfocused one which is deferred with a reopening condition, and a changed intent reopens a previously non-pertinent inquiry; judgements with scores, missing conditions or actions are rejected.",
+          "inference": "Stated by the M2.7 tranche (owner direction 10 Dec 2026); the contract shape is an implementation choice.",
+          "evidence": [
+            "deborah-m27-pertinent-inquiry:evidence/m27-pertinent-inquiry/RESULTS.md#M2.7 pertinent inquiry selection: results"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-qualitative-pertinent-selection",
+        "to": "model-realise-bounded-process",
+        "rationale": "Selection of the next inquiry is part of realising a bounded process.",
+        "id": "requirement-qualitative-pertinent-selection-specifies-model-realise-bounded-process"
       }
     }
   ],

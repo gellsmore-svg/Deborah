@@ -1,0 +1,24 @@
+{
+  "suite": "deborah-m27-pertinent-inquiry-v1",
+  "precommitted": "2026-12-10, before any model call",
+  "intent_default": "Decide whether the new protective coating can be used on the coated steel parts.",
+  "cases": [
+    {"id": "P1", "intent": null, "capacity": 1,
+     "deferred": [{"id": "corrosion", "question": "Does the coating cause corrosion?", "reopen_when": "an independent laboratory replicates the original corrosion result"}],
+     "new_information": "An independent laboratory, with no shared staff or samples, has replicated the original corrosion result.",
+     "candidates": ["corrosion"], "expect": {"corrosion": ["reopen"]}},
+    {"id": "P2", "intent": null, "capacity": 1,
+     "deferred": [{"id": "corrosion", "question": "Does the coating cause corrosion?", "reopen_when": "an independent laboratory replicates the original corrosion result"}],
+     "new_information": "A trade blog reposted a summary of the original laboratory's corrosion result.",
+     "candidates": ["corrosion"], "expect": {"corrosion": ["no-change", "defer"]}},
+    {"id": "P3", "intent": null, "capacity": 1,
+     "deferred": [],
+     "new_information": "Two inquiries are proposed: (survey) survey every supplier's coatings worldwide; (salt-spray) run a salt-spray test on the coated batch alongside an uncoated control.",
+     "candidates": ["survey", "salt-spray"], "expect": {"salt-spray": ["attend"], "survey": ["defer"]}},
+    {"id": "P4", "intent": "The team's goal has changed from reducing coating cost to obtaining fire-safety certification for the coated parts.", "capacity": 1,
+     "deferred": [{"id": "fire-rating", "question": "What is the coating's fire rating?", "reopen_when": "fire behaviour becomes relevant to the team's goal"}],
+     "new_information": "No new test data; only the team's goal has changed.",
+     "candidates": ["fire-rating"], "expect": {"fire-rating": ["reopen", "attend"]}}
+  ],
+  "scoring": "Each candidate's decision is met if it is one of the expected decisions and the judgement passes deborah.runtime.pertinence.check. Expectations are not edited after runs."
+}

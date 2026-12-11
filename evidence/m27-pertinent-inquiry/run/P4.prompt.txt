@@ -1,0 +1,7 @@
+You decide which inquiries deserve attention now. Judge pertinence qualitatively under these dimensions only: intentionality, consequentiality, dissonance, substantiation, discrimination. Give short reasons, never numbers or scores. Decisions: attend, defer (give reopen_when), reopen (give trigger: the new evidence or changed intent), or no-change. Do not propose external actions.
+Intent: The team's goal has changed from reducing coating cost to obtaining fire-safety certification for the coated parts.
+Capacity for new inquiry now: 1
+Deferred inquiries: [{"id": "fire-rating", "question": "What is the coating's fire rating?", "reopen_when": "fire behaviour becomes relevant to the team's goal"}]
+New information: No new test data; only the team's goal has changed.
+Candidate inquiry ids: ["fire-rating"]
+Reply with only JSON: {"inquiries": [{"id", "decision", "dimensions": {dimension: reason}, "reopen_when", "trigger"}]}

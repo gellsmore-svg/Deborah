@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 3065,
+ "stop_reason": "end_turn",
+ "session_id": "8872d501-35cd-470f-a9f3-8236a4eecc9a",
+ "total_cost_usd": 0.09446260000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 10883,
+  "cache_read_input_tokens": 5353,
+  "output_tokens": 316,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10883,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 316,
+    "cache_read_input_tokens": 5353,
+    "cache_creation_input_tokens": 10883,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 10883
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 316,
+   "cacheReadInputTokens": 5353,
+   "cacheCreationInputTokens": 10883,
+   "webSearchRequests": 0,
+   "costUSD": 0.09446260000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10883,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"inquiries\": [{\"id\": \"corrosion\", \"decision\": \"reopen\", \"dimensions\": {\"intentionality\": \"Whether the coating corrodes the steel decides directly whether it can be used on the coated parts.\", \"consequentiality\": \"If the coating causes corrosion, using it would damage the parts it is meant to protect, so the answer could change the use decision.\", \"dissonance\": \"The original corrosion result was in doubt. A matching independent result removes that doubt and conflicts with treating the coating as safe.\", \"substantiation\": \"An independent laboratory with no shared staff or samples has replicated the original corrosion result, which strongly supports the finding.\", \"discrimination\": \"Looking into this now would tell apart using the coating, limiting its use, or rejecting it.\"}, \"reopen_when\": null, \"trigger\": \"An independent laboratory, with no shared staff or samples, replicated the original corrosion result. This meets the deferred reopen condition exactly.\"}]}",
+ "ttft_ms": 3348,
+ "type": "result",
+ "duration_ms": 3360,
+ "uuid": "aa5fcf0c-5256-404c-bd54-204ce2f110a3",
+ "ttft_stream_ms": 690,
+ "time_to_request_ms": 294,
+ "first_content_frame_ms": 690,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-13T08:34:35.844Z"
+}
