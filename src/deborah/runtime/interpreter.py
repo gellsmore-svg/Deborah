@@ -43,6 +43,10 @@ class StepRecord:
     result: dict[str, Any] | None = None
     cognition: str | None = None
     contract_errors: list[str] = field(default_factory=list)
+    # A stubbed or unspecified walk does not perform human work and does not
+    # realise an intended outcome. Handlers must say so explicitly to claim either.
+    establishes_outcome: bool = False
+    performed_by_human: bool = False
 
 
 @dataclass
@@ -72,10 +76,35 @@ class RunResult:
                     "cognition": s.cognition,
                     "result": s.result,
                     "contract_errors": list(s.contract_errors),
+                    "establishes_outcome": s.establishes_outcome,
+                    "performed_by_human": s.performed_by_human,
                 }
                 for s in self.steps
             ],
         }
+
+
+def _asks_for_a_person(step: dict[str, Any]) -> bool:
+    """True when the step is tagged for a person or a gate.
+
+    The tag may live on ``tags`` or, as exported today, inside the action.
+    ``HUMAN: Role`` counts. A decision construct is handled before this check.
+    """
+    tokens: list[str] = []
+    for tag in step.get("tags") or []:
+        tokens.extend(str(tag).replace(",", " ").split())
+    action = str(step.get("action") or "")
+    if "[" in action and "]" in action:
+        tokens.extend(action[action.rfind("[") + 1: action.rfind("]")].replace(",", " ").split())
+    roots = {token.split(":", 1)[0].strip().upper() for token in tokens if token.strip()}
+    return "HUMAN" in roots or "GATED" in roots
+
+
+def _stub_result(payload: dict[str, Any]) -> dict[str, Any]:
+    """A stub walk never establishes an outcome and never counts as human work."""
+    payload.setdefault("establishes_outcome", False)
+    payload.setdefault("performed_by_human", False)
+    return payload
 
 
 class StubHandler:
@@ -110,44 +139,51 @@ class StubHandler:
         allow = context.get("allow_list")  # None = unrestricted; set = stems
 
         if construct in EXTENSION_CONSTRUCTS:
-            return {
+            return _stub_result({
                 "status": "skipped",
                 "reason": f"extension construct {construct} not executed by thin runtime",
-            }
+            })
 
         if construct not in CORE_CONSTRUCTS and construct != "STEP":
-            return {"status": "blocked", "reason": f"unknown construct {construct}"}
+            return _stub_result({"status": "blocked", "reason": f"unknown construct {construct}"})
 
         tools = _step_tools(step)
         if allow is not None and tools:
             for tool in tools:
                 stem = tool.split("@", 1)[0].lower()
                 if not _stem_allowed(stem, allow):
-                    return {
+                    return _stub_result({
                         "status": "blocked",
                         "reason": f"tool {tool!r} not in allow-list {sorted(allow)}",
-                    }
+                    })
                 if stem in self.refuse_tools or tool.lower() in self.refuse_tools:
-                    return {
+                    return _stub_result({
                         "status": "refused",
                         "reason": f"capability refused {tool!r}",
                         "residual": True,
-                    }
+                    })
 
         result = self.results_by_id.get(sid)
         if result is None and cognition:
             result = self.results_by_cognition.get(str(cognition).lower())
 
-        # GATED decisions: never invent accept/reject without injection
+        # GATED decisions: never invent accept/reject without injection.
+        # This runs before the human-work check so an injected decision still resolves.
         if construct == "DECISION" or str(cognition or "").lower() == "decide":
             if step_is_gated(step) or construct == "DECISION":
                 # Non-gated DECISION still uses gated_decision_outcome for open residual
-                return gated_decision_outcome(step, context, fallback_result=result)
+                return _stub_result(gated_decision_outcome(step, context, fallback_result=result))
+
+        if _asks_for_a_person(step):
+            return _stub_result({
+                "status": "skipped",
+                "reason": "the stub does not perform human work and does not establish an outcome",
+            })
 
         out: dict[str, Any] = {"status": "completed"}
         if result is not None:
             out["result"] = result
-        return out
+        return _stub_result(out)
 
 
 def _stem_allowed(stem: str, allow: set[str]) -> bool:
@@ -548,6 +584,8 @@ def interpret_plan(
             result=result if isinstance(result, dict) else None,
             cognition=str(cognition) if cognition else None,
             contract_errors=contract_errors,
+            establishes_outcome=bool(outcome.get("establishes_outcome", False)),
+            performed_by_human=bool(outcome.get("performed_by_human", False)),
         )
         records.append(rec)
         events.append(
