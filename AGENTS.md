@@ -1,6 +1,7 @@
 # Working on Deborah
 
-Deborah describes processes that people and AI systems can both read, with explicit bounds and stopping conditions. It is useful by itself. [Abigail](https://github.com/gellsmore-svg/Abigail) is one of its consumers.
+Deborah describes processes that people and AI systems can both read, with explicit bounds and stopping conditions. It is useful by itself. [Abigail](https://github.com/gellsmore-svg/Abigail) and
+[Jethro](https://github.com/gellsmore-svg/Jethro) are among its present or intended consumers.
 
 Read [BUILD-NEXT.md](BUILD-NEXT.md) for the current direction. It is the only one. [`docs/history/`](docs/history) holds earlier
 directions, which explain decisions and give no instructions.
