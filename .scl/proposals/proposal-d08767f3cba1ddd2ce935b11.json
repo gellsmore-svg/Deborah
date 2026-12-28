@@ -1,0 +1,249 @@
+{
+  "title": "Deborah: Cognitive work that continues",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-m50-t-20261228",
+        "path": "tests/test_cognition.py",
+        "ref": "9ed1020d2dd6fd6d555926f731e6576177e79a45"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "deborah-m50-d-20261228",
+        "path": "docs/COGNITIVE-PROCESSES.md",
+        "ref": "9ed1020d2dd6fd6d555926f731e6576177e79a45"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-processes-that-last",
+        "type": "Intent",
+        "name": "Let work follow a process that people can read",
+        "description": "How work is done should be written so that people and reasoners can read, follow and change it, also when the work outlasts one session.",
+        "status": "planned",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-thinking-that-continues",
+        "type": "Outcome",
+        "name": "Cognitive work that continues",
+        "description": "Work on one matter goes on from where it stood, whoever takes it up and whenever.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "measure": "After an interruption another reasoner is given what was found, what is open and what comes next, and nothing that was saved is lost.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-thinking-that-continues",
+        "to": "intent-processes-that-last",
+        "rationale": "The outcome is an observable part of this purpose.",
+        "id": "outcome-thinking-that-continues-delivers-intent-processes-that-last"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-deborah",
+        "type": "System",
+        "name": "Deborah",
+        "description": "Deborah as a product with a contract of its own.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-consumer",
+        "type": "System",
+        "name": "Consuming cognitive system",
+        "description": "Any system that uses this product through its published contract. Abigail is one.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-carry-on-cognitive-work",
+        "type": "Model",
+        "name": "Carry on cognitive work",
+        "description": "A consuming cognitive system applies a PLAN to a matter, records what each step found, and asks what is next. Deborah keeps the record of the undertaking in a form that the consumer stores.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-carry-on-cognitive-work",
+        "to": "outcome-thinking-that-continues",
+        "rationale": "This interaction produces the outcome.",
+        "id": "model-carry-on-cognitive-work-serves-outcome-thinking-that-continues"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-carry-on-cognitive-work",
+        "to": "system-deborah",
+        "rationale": "It takes part in this interaction.",
+        "id": "model-carry-on-cognitive-work-involves-system-deborah"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-carry-on-cognitive-work",
+        "to": "system-consumer",
+        "rationale": "It takes part in this interaction.",
+        "id": "model-carry-on-cognitive-work-involves-system-consumer"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-undertaking-resumes",
+        "type": "Requirement",
+        "name": "An undertaking is resumed by anyone",
+        "description": "Deborah SHALL give, from the record alone, what was found and by whom, which steps and branches are open, and what is next.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "acceptance": "A second reasoner goes on from the record without the first.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-undertaking-resumes",
+        "to": "model-carry-on-cognitive-work",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-undertaking-resumes-specifies-model-carry-on-cognitive-work"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-false-finish",
+        "type": "Requirement",
+        "name": "Nothing is called finished while something is open",
+        "description": "Deborah SHALL refuse to finish an undertaking while a step or branch is neither done nor put off with a reason, and SHALL say when sessions add nothing.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "acceptance": "Finishing with an open branch is refused.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_repeating_oneself_is_not_progress"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-false-finish",
+        "to": "model-carry-on-cognitive-work",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-no-false-finish-specifies-model-carry-on-cognitive-work"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-process-adapts",
+        "type": "Requirement",
+        "name": "A process can change while it is applied",
+        "description": "Deborah SHALL let the process of an undertaking be replaced by a later revision with a reason, and SHALL keep what was found under the earlier one.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "acceptance": "After the change the earlier findings are there and new steps are open.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_a_process_can_be_changed_while_it_is_being_applied"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-process-adapts",
+        "to": "model-carry-on-cognitive-work",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-process-adapts-specifies-model-carry-on-cognitive-work"
+      }
+    }
+  ],
+  "base_revision": "b397f135c232799781797ce206e8c04ad5774a1b5fd9b1876a962515f95223e6",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-d08767f3cba1ddd2ce935b11",
+  "approval": {
+    "identity": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one."
+  },
+  "committed_revision": "f4da3b478cdb7a023683faa43f5c9eb7278bb83cd877f60b2ddfb095127456c3"
+}

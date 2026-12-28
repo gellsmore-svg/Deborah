@@ -1,1 +1,269 @@
-[]
+[
+  {
+    "id": "intent-processes-that-last",
+    "type": "Intent",
+    "name": "Let work follow a process that people can read",
+    "description": "How work is done should be written so that people and reasoners can read, follow and change it, also when the work outlasts one session.",
+    "status": "planned",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+      "evidence": [
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-d08767f3cba1ddd2ce935b11",
+          "change_digest": "d53b99a873642a292c377cb1745cd635982668dbb0de0159e21da31121f573d3",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ],
+          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "outcome-thinking-that-continues",
+    "type": "Outcome",
+    "name": "Cognitive work that continues",
+    "description": "Work on one matter goes on from where it stood, whoever takes it up and whenever.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+      "measure": "After an interruption another reasoner is given what was found, what is open and what comes next, and nothing that was saved is lost.",
+      "evidence": [
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-d08767f3cba1ddd2ce935b11",
+          "change_digest": "d53b99a873642a292c377cb1745cd635982668dbb0de0159e21da31121f573d3",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ],
+          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "system-deborah",
+    "type": "System",
+    "name": "Deborah",
+    "description": "Deborah as a product with a contract of its own.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+      "evidence": [
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-d08767f3cba1ddd2ce935b11",
+          "change_digest": "d53b99a873642a292c377cb1745cd635982668dbb0de0159e21da31121f573d3",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ],
+          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "system-consumer",
+    "type": "System",
+    "name": "Consuming cognitive system",
+    "description": "Any system that uses this product through its published contract. Abigail is one.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+      "evidence": [
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-d08767f3cba1ddd2ce935b11",
+          "change_digest": "d53b99a873642a292c377cb1745cd635982668dbb0de0159e21da31121f573d3",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ],
+          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "model-carry-on-cognitive-work",
+    "type": "Model",
+    "name": "Carry on cognitive work",
+    "description": "A consuming cognitive system applies a PLAN to a matter, records what each step found, and asks what is next. Deborah keeps the record of the undertaking in a form that the consumer stores.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+      "evidence": [
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-d08767f3cba1ddd2ce935b11",
+          "change_digest": "d53b99a873642a292c377cb1745cd635982668dbb0de0159e21da31121f573d3",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open"
+          ],
+          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    },
+    "interaction": [
+      "system-system"
+    ]
+  },
+  {
+    "id": "requirement-undertaking-resumes",
+    "type": "Requirement",
+    "name": "An undertaking is resumed by anyone",
+    "description": "Deborah SHALL give, from the record alone, what was found and by whom, which steps and branches are open, and what is next.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+      "acceptance": "A second reasoner goes on from the record without the first.",
+      "evidence": [
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-d08767f3cba1ddd2ce935b11",
+          "change_digest": "d53b99a873642a292c377cb1745cd635982668dbb0de0159e21da31121f573d3",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_another_model_goes_on_where_the_first_stopped"
+          ],
+          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-no-false-finish",
+    "type": "Requirement",
+    "name": "Nothing is called finished while something is open",
+    "description": "Deborah SHALL refuse to finish an undertaking while a step or branch is neither done nor put off with a reason, and SHALL say when sessions add nothing.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+      "acceptance": "Finishing with an open branch is refused.",
+      "evidence": [
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open",
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_repeating_oneself_is_not_progress"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-d08767f3cba1ddd2ce935b11",
+          "change_digest": "d53b99a873642a292c377cb1745cd635982668dbb0de0159e21da31121f573d3",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_it_cannot_be_called_finished_while_something_is_open",
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_repeating_oneself_is_not_progress"
+          ],
+          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-process-adapts",
+    "type": "Requirement",
+    "name": "A process can change while it is applied",
+    "description": "Deborah SHALL let the process of an undertaking be replaced by a later revision with a reason, and SHALL keep what was found under the earlier one.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+      "acceptance": "After the change the earlier findings are there and new steps are open.",
+      "evidence": [
+        "deborah-m50-t-20261228:tests/test_cognition.py#test_a_process_can_be_changed_while_it_is_being_applied"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-d08767f3cba1ddd2ce935b11",
+          "change_digest": "d53b99a873642a292c377cb1745cd635982668dbb0de0159e21da31121f573d3",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "deborah-m50-t-20261228:tests/test_cognition.py#test_a_process_can_be_changed_while_it_is_being_applied"
+          ],
+          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  }
+]

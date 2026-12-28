@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+- `deborah.runtime.cognition`: cognitive work that outlasts a session. An ordinary PLAN says what gives rise to a process
+  and when it may stop, and an undertaking of it records what was found, what is open, what was put off and what would
+  wake it. Another model can go on with it. Described in `docs/COGNITIVE-PROCESSES.md`.
+
 ### Fixed
 - HTML export uses a language tag for the `lang` attribute. Any other language string is escaped on the visible line, and the attribute is `en`.
 
