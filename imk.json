@@ -2,7 +2,18 @@
   "metamodel": "iomr-evolved",
   "metamodelVersion": "2.1.0",
   "model": "knowledge",
-  "sources": [],
+  "sources": [
+    {
+      "alias": "deborah-m50-t-20261228",
+      "path": "tests/test_cognition.py",
+      "ref": "9ed1020d2dd6fd6d555926f731e6576177e79a45"
+    },
+    {
+      "alias": "deborah-m50-d-20261228",
+      "path": "docs/COGNITIVE-PROCESSES.md",
+      "ref": "9ed1020d2dd6fd6d555926f731e6576177e79a45"
+    }
+  ],
   "expect": [],
   "model_id": "deborah"
 }

@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "type": "delivers",
+    "from": "outcome-thinking-that-continues",
+    "to": "intent-processes-that-last",
+    "rationale": "The outcome is an observable part of this purpose.",
+    "id": "outcome-thinking-that-continues-delivers-intent-processes-that-last"
+  },
+  {
+    "type": "serves",
+    "from": "model-carry-on-cognitive-work",
+    "to": "outcome-thinking-that-continues",
+    "rationale": "This interaction produces the outcome.",
+    "id": "model-carry-on-cognitive-work-serves-outcome-thinking-that-continues"
+  },
+  {
+    "type": "involves",
+    "from": "model-carry-on-cognitive-work",
+    "to": "system-deborah",
+    "rationale": "It takes part in this interaction.",
+    "id": "model-carry-on-cognitive-work-involves-system-deborah"
+  },
+  {
+    "type": "involves",
+    "from": "model-carry-on-cognitive-work",
+    "to": "system-consumer",
+    "rationale": "It takes part in this interaction.",
+    "id": "model-carry-on-cognitive-work-involves-system-consumer"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-undertaking-resumes",
+    "to": "model-carry-on-cognitive-work",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-undertaking-resumes-specifies-model-carry-on-cognitive-work"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-no-false-finish",
+    "to": "model-carry-on-cognitive-work",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-no-false-finish-specifies-model-carry-on-cognitive-work"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-process-adapts",
+    "to": "model-carry-on-cognitive-work",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-process-adapts-specifies-model-carry-on-cognitive-work"
+  }
+]
